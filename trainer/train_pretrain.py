@@ -102,7 +102,7 @@ if __name__ == "__main__":
     parser.add_argument("--learning_rate", type=float, default=5e-4, help="Initial learning rate")
     parser.add_argument("--device", type=str, default="cuda:0" if torch.cuda.is_available() else "cpu", help="Training device")
     parser.add_argument("--dtype", type=str, default="bfloat16", help="Mixed precision data type")
-    parser.add_argument("--num_workers", type=int, default=1, help="Number of data loading workers")
+    parser.add_argument("--num_workers", type=int, default=8, help="Number of data loading workers")
     parser.add_argument("--accumulation_steps", type=int, default=1, help="Gradient accumulation steps")
     parser.add_argument("--grad_clip", type=float, default=1.0, help="Gradient clipping threshold")
     parser.add_argument("--log_interval", type=int, default=100, help="Interval for logging output")
