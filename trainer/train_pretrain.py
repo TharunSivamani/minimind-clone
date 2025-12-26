@@ -164,6 +164,24 @@ if __name__ == "__main__":
         model._ddp_params_and_buffers_to_ignore = {"freqs_cos", "freqs_sin"}
         model = DistributedDataParallel(model, device_ids = [local_rank])
 
+    # 7.5. Calculate and display tokens per iteration per GPU
+    # Each sample: X and Y are both (max_seq_len - 1) tokens (due to input_ids[:-1] and input_ids[1:])
+    tokens_per_sample = args.max_seq_len - 1
+    tokens_per_iteration_per_gpu = args.batch_size * tokens_per_sample
+    tokens_per_iteration_effective = tokens_per_iteration_per_gpu * args.accumulation_steps
+    
+    if is_main_process():
+        Logger(f'📊 Training Configuration:')
+        Logger(f'   Batch size per GPU: {args.batch_size}')
+        Logger(f'   Sequence length: {args.max_seq_len} (tokens per sample: {tokens_per_sample})')
+        Logger(f'   Tokens per iteration per GPU: {tokens_per_iteration_per_gpu:,}')
+        Logger(f'   Gradient accumulation steps: {args.accumulation_steps}')
+        Logger(f'   Effective tokens per update per GPU: {tokens_per_iteration_effective:,}')
+        if dist.is_initialized():
+            num_gpus = dist.get_world_size()
+            Logger(f'   Total GPUs: {num_gpus}')
+            Logger(f'   Total tokens per iteration (all GPUs): {tokens_per_iteration_per_gpu * num_gpus:,}')
+
     # 8. start training
     for epoch in range(start_epoch, args.epochs):
         train_sampler and train_sampler.set_epoch(epoch)
