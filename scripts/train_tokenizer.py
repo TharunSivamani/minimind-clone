@@ -35,7 +35,7 @@ def train_tokenizer():
     special_tokens = ["<|endoftext|>", "<|im_start|>", "<|im_end|>"]
 
     trainer = trainers.BpeTrainer(
-        vocab_size=6400,
+        vocab_size=24576,
         special_tokens=special_tokens,
         show_progress=True,
         initial_alphabet=pre_tokenizers.ByteLevel.alphabet()
